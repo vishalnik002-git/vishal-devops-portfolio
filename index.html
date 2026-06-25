@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishal Yadav | DevOps & Cloud Automation Engineer Portfolio</title>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* THEME MATRIX SETUP */
+        :root {
+            --bg-base: #060b19;
+            --bg-surface: #0b132b;
+            --azure-primary: #0078d4;
+            --azure-glow: #00d2ff;
+            --emerald-accent: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(11, 19, 43, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-shadow: rgba(0, 0, 0, 0.4);
+        }
+
+        [data-theme="light"] {
+            --bg-base: #f1f5f9;
+            --bg-surface: #ffffff;
+            --azure-primary: #005a9e;
+            --azure-glow: #0078d4;
+            --emerald-accent: #059669;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(0, 0, 0, 0.08);
+            --glass-shadow: rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            cursor: none; /* Interactive Fluid Neon Engine Tracker Active */
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        body {
+            overflow-x: hidden;
+            position: relative;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .mono-text {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* BACKGROUND GRADIENTS ARTWORK */
+        .ambient-glow {
+            position: fixed;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(0, 120, 212, 0.14) 0%, rgba(0, 210, 255, 0.03) 60%, transparent 100%);
+            top: -200px;
+            right: -100px;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* NEON TRAIL PARTICLES MOUSE ENGINE */
+        #custom-cursor {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background-color: var(--azure-glow);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px var(--azure-glow), 0 0 20px var(--azure-glow);
+        }
+        #custom-cursor-ring {
+            position: fixed;
+            width: 36px;
+            height: 36px;
+            border: 1.5px solid rgba(0, 210, 255, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.08s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        #cursor-particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9998;
+            pointer-events: none;
+        }
+
+        /* NAVIGATION BAR - MAXIMIZED SHIFT TO FULL SCREEN EDGES */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 80px;
+            background: rgba(6, 11, 25, 0.75);
+            backdrop-filter: blur(25px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 500;
+        }
+        body[data-theme="light"] header {
+            background: rgba(241, 245, 249, 0.8);
+        }
+        .nav-wrapper {
+            max-width: 100%;
+            height: 100%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px; /* Pushes brand logo and download buttons right to the edge borders */
+        }
+        .nav-logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        /* LOGO BADGE CHANGED TO PERFECT CIRCLE SHAPE */
+        .nav-logo .logo-badge {
+            background: var(--azure-primary);
+            color: white;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%; /* Perfect circle logic replacement */
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+        .nav-menu a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.25s ease;
+        }
+        .nav-menu a:hover {
+            color: var(--azure-glow);
+        }
+        .theme-switch-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            transition: color 0.25s ease;
+        }
+        .theme-switch-btn:hover {
+            color: var(--azure-glow);
+        }
+
+        /* WORKSPACE CONTAINER */
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 90px 40px;
+        }
+
+        /* HERO MATRIX DESIGN */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 100px;
+            position: relative;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* ORBIT SPATIAL CANVAS STAGE */
+        .hero-orbit-column {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 600px;
+            width: 100%;
+        }
+        .orbit-stage-wrapper {
+            position: relative;
+            width: 550px;
+            height: 550px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* PROFILE IMAGE CORE - 100% FILLED EDGE-TO-EDGE COVERAGE STYLES */
+        .profile-halo-core {
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            z-index: 99;
+            background: var(--bg-surface);
+            padding: 0; 
+            box-shadow: 0 0 35px rgba(0, 120, 212, 0.45);
+            border: 2px solid var(--azure-primary);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .profile-halo-core img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover; 
+            transform: scale(1.45); 
+            transform-origin: center 18%;
+            display: block;
+        }
+
+        /* CONCENTRIC TRACK CORES */
+        .orbit-ring {
+            position: absolute;
+            border: 1.2px solid rgba(0, 210, 255, 0.12);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            pointer-events: none;
+        }
+        .ring-1 { width: 240px; height: 240px; }
+        .ring-2 { width: 300px; height: 300px; }
+        .ring-3 { width: 360px; height: 360px; }
+        .ring-4 { width: 420px; height: 420px; }
+        .ring-5 { width: 480px; height: 480px; }
+        .ring-6 { width: 540px; height: 540px; }
+
+        .orbit-node {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            background: var(--bg-surface);
+            border: 1px solid rgba(0, 210, 255, 0.35);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 6px;
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
+            z-index: 10;
+        }
+        .orbit-node svg { width: 100%; height: 100%; }
+
+        /* HERO TEXT STRATAS */
+        .hero-spec-column {
+            display: flex;
+            flex-direction: column;
+        }
+        .meta-pill-badge {
+            color: var(--azure-glow);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+        .hero-spec-column h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            line-height: 1;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+        .typing-wrapper {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--azure-primary);
+            height: 40px;
+            margin-bottom: 25px;
+        }
+        .typing-cursor {
+            animation: blink-frame 0.8s infinite;
+        }
+        @keyframes blink-frame { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        .hero-desc {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+            margin-bottom: 35px;
+            max-width: 580px;
+        }
+
+        /* GENERAL GLASS SYSTEM FORMULATION */
+        .glass-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 10px 30px var(--glass-shadow);
+            backdrop-filter: blur(20px);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 210, 255, 0.3);
+        }
+
+        /* METRICS HORIZONTAL ARRAY WITH ADJUSTED 83% CGPA UNDERLINE */
+        .metrics-horizontal-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+            width: 100%;
+        }
+        .metric-mini-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .metric-inner-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .metric-icon-box {
+            width: 44px;
+            height: 44px;
+            background: rgba(0, 120, 212, 0.1);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--azure-glow);
+        }
+        .metric-icon-box svg { width: 22px; height: 22px; fill: currentColor; stroke: currentColor; }
+        .metric-data-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+        .metric-data-val {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        
+        /* METRICS COLORED PROGRESS UNDERLINES MAP */
+        .metric-progress-wrapper {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+        }
+        .metric-progress-line {
+            height: 100%;
+            border-radius: 2px;
+        }
+        .line-blue { width: 83%; background: #0078d4; } 
+        .line-green { width: 100%; background: #22c55e; }
+        .line-cyan { width: 65%; background: #00d2ff; }
+        .line-purple { width: 100%; background: #a855f7; }
+        .line-orange { width: 100%; background: #f59e0b; }
+
+        /* SECTIONS TILES HEADER */
+        .section-headline {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .headline-index {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--azure-primary);
+            font-size: 1.05rem;
+        }
+
+        /* BUTTON DECK SPECIFICATIONS */
+        .action-btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        .action-btn-primary {
+            background: var(--azure-primary);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .action-btn-primary:hover {
+            box-shadow: 0 0 20px rgba(0, 120, 212, 0.4);
+            transform: translateY(-2px);
+        }
+        .action-btn-secondary {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+        }
+        .action-btn-secondary:hover {
+            border-color: var(--azure-glow);
+            background: rgba(0, 120, 212, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .story-p-block p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            max-width: 1000px;
+        }
+
+        /* TIMELINE TRACK STRUCTURAL MATRIX (DUAL COLUMNS) */
+        .track-grid-layout {
+            display: grid;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 40px;
+        }
+        .timeline-container {
+            border-left: 2px solid var(--glass-border);
+            padding-left: 30px;
+            position: relative;
+        }
+        .timeline-segment {
+            position: relative;
+            margin-bottom: 40px;
+        }
+        .timeline-segment::before {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--bg-base);
+            border: 2px solid var(--azure-glow);
+            border-radius: 50%;
+            left: -37px;
+            top: 5px;
+        }
+        .segment-header-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        .segment-title { font-size: 1.15rem; font-weight: 700; color: var(--text-main); }
+        .segment-subtitle { font-size: 0.9rem; color: var(--azure-glow); margin-top: 3px; }
+        .segment-timestamp {
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 4px 10px;
+            border-radius: 12px;
+            color: var(--text-muted);
+            border: 1px solid var(--glass-border);
+        }
+        .timeline-segment ul { list-style: none; }
+        .timeline-segment li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 15px;
+            line-height: 1.5;
+        }
+        .timeline-segment li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--azure-primary);
+        }
+
+        /* SKILLS INTERACTIVE PLATFORM MATRIX */
+        .capabilities-matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+        }
+        .capability-anchor-node {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 20px;
+            text-align: center;
+        }
+        .capability-anchor-node .tech-svg-shell {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 15px;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .capability-anchor-node:hover .tech-svg-shell {
+            transform: scale(1.15);
+        }
+        .capability-anchor-node .tech-lbl-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* LABS DISPLAY GRID */
+        .labs-showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .lab-show-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+        .lab-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            color: var(--azure-glow);
+        }
+        .lab-folder-svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+        .lab-card-title { font-size: 1.1rem; font-weight: 700; color: var(--text-main); margin-bottom: 10px; }
+        .lab-card-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 20px; }
+        .lab-badge-group { display: flex; flex-wrap: wrap; gap: 6px; }
+        .lab-pill-tag {
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: rgba(0, 120, 212, 0.05);
+            border: 1px solid rgba(0, 210, 255, 0.12);
+            color: var(--azure-glow);
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        /* MAPS & CONTACT BLOCK SETUP */
+        .interface-split-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 40px;
+        }
+        .channel-vertical-stack { display: flex; flex-direction: column; gap: 15px; }
+        .channel-flex-row { display: flex; align-items: center; gap: 15px; padding: 20px; }
+        .channel-vector-frame {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--azure-glow);
+            padding: 10px;
+        }
+        .channel-vector-frame svg { width: 100%; height: 100%; fill: currentColor; stroke: currentColor; }
+        .channel-meta-head { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; }
+        .channel-meta-body-val { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-top: 2px; }
+        .map-outer-shell {
+            width: 100%;
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* FOOTER MODULE */
+        footer {
+            border-top: 1px solid var(--glass-border);
+            background: #040811;
+            padding: 30px 0;
+        }
+        .footer-flex-container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* RESPONSIVE LAYOUT MATRIX ENGINES */
+        @media (max-width: 1200px) {
+            .capabilities-matrix-grid { grid-template-columns: repeat(3, 1fr); }
+            .labs-showcase-grid { grid-template-columns: repeat(2, 1fr); }
+            .metrics-horizontal-row { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+            .hero-orbit-column { order: -1; height: 420px; }
+            .orbit-stage-wrapper { transform: scale(0.72); }
+            .hero-spec-column { align-items: center; }
+            .action-button-deck { justify-content: center; }
+            .track-grid-layout, .interface-split-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .capabilities-matrix-grid, .metrics-horizontal-row { grid-template-columns: repeat(2, 1fr); }
+            .labs-showcase-grid { grid-template-columns: 1fr; }
+            .section-container { padding: 50px 20px; }
+            .nav-menu { display: none; }
+            .hero-spec-column h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Glow Element Layer -->
+    <div class="ambient-glow"></div>
+
+    <!-- Interactive Neon Trail Particles Layer -->
+    <div id="custom-cursor"></div>
+    <div id="custom-cursor-ring"></div>
+    <canvas id="cursor-particle-canvas"></canvas>
+
+    <!-- Header Panel Navigation Matrix -->
+    <header>
+        <div class="nav-wrapper">
+            <!-- Corrected Circular VY Logo Icon and Left Alignment -->
+            <a href="#" class="nav-logo"><div class="logo-badge">VY</div> Vishal Yadav</a>
+            <div class="nav-right">
+                <ul class="nav-menu">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Track</a></li>
+                    <li><a href="#skills">Capabilities</a></li>
+                    <li><a href="#projects">Labs</a></li>
+                    <li><a href="#contact">Core-Connect</a></li>
+                </ul>
+                <button class="theme-switch-btn" id="theme-toggle-node" aria-label="Toggle Theme Ecosystem">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-11.314l.707.707m11.314 11.314l.707-.707M12 7a5 5 0 100 10 5 5 0 000-10z"/></svg>
+                </button>
+                <!-- Right Shifted Active Web Tab Link View Setup -->
+                <a href="Vishal_Yadav_Resume.pdf" target="_blank" class="action-btn action-btn-primary">Download Resume</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Hero Matrix & Star Track Workspace -->
+    <section class="hero-section section-container">
+        <div class="hero-grid">
+            
+            <!-- Left Side: Balanced Slow Velocity Orbit Rings System -->
+            <div class="hero-orbit-column">
+                <div class="orbit-stage-wrapper">
+                    
+                    <!-- Center Core Headshot Image Frame (100% Filled Circle via Dynamic Zooming) -->
+                    <div class="profile-halo-core">
+                        <img src="profile.jpg" alt="Vishal Yadav Profile Cloud Automation Engineer">
+                    </div>
+
+                    <!-- Orbit Ring 1 (Azure, AWS) -->
+                    <div class="orbit-ring ring-1">
+                        <div class="orbit-node" data-speed="0.005" data-radius="120" data-phase="0" data-direction="1">
+                            <svg viewBox="0 0 24 24"><path fill="#0078d4" d="M11.4 12L8.4 17.5H21L11.4 3v9z"/><path fill="#0089d6" d="M11.4 3L3 17.5h5.4L11.4 12v-9z"/></svg>
+                        </div>
+                        <div class="orbit-node" data-speed="0.005" data-radius="120" data-phase="3.14" data-direction="1">
+                            <svg viewBox="0 0 24 24"><path fill="#FF9900" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-12S17.52 2 12 2zm1.69 13.75c-.43.23-.92.35-1.44.35-.91 0-1.62-.43-1.92-1.12-.13-.3-.21-.67-.21-1.07 0-.41.08-.78.22-1.09.3-.67 1-1.09 1.91-1.09.52 0 1 .12 1.44.35v2.67zm0-3.56c-.32-.16-.71-.24-1.13-.24-.59 0-1.06.24-1.26.65-.08.17-.12.38-.12.61 0 .23.04.44.12.61.2.41.67.65 1.26.65.42 0 .81-.08 1.13-.24V12.19z"/></svg>
+                        </div>
+                    </div>
+
+                    <!-- Orbit Ring 2 (Docker, Kubernetes) -->
+                    <div class="orbit-ring ring-2">
+                        <div class="orbit-node" data-speed="0.004" data-radius="150" data-phase="0.5" data-direction="-1">
+                            <svg viewBox="0 0 24 24"><path fill="#2496ED" d="M13.983 8.871h-2.111v2.012h2.111V8.871zm-2.613 0H9.26v2.012h2.111V8.871zm-2.612 0H6.646v2.012h2.112V8.871zm-2.613 0H4.032v2.012h2.112V8.871zm5.225-2.513h-2.111v2.013h2.111V6.358zm-2.612 0H9.26v2.013h2.111V6.358zm0-2.513H9.26v2.013h2.111V3.845zm5.225 5.026h-2.111v2.012h2.111V8.871zm6.91 1.796c-.34-.735-1.086-1.181-1.905-1.181H18.25v2.012h1.498c.312 0 .531.11.666.331.137.221.137.551 0 .771-.135.222-.354.332-.666.332H3.639c-.198 0-.374-.101-.469-.26-.096-.162-.096-.364 0-.525.095-.16.271-.261.469-.261h1.428V8.125c0-.604.493-1.096 1.098-1.096h1.011V5.016c0-.604.492-1.097 1.097-1.097h1.011V1.906c0-.604.492-1.096 1.097-1.096h2.111c.604 0 1.097.492 1.097 1.096v2.013h1.011c.605 0 1.097.493 1.097 1.097v2.013h1.012c.604 0 1.097.492 1.097 1.096h2.898c1.371 0 2.618.775 3.197 2.023l.115.247v.245z"/></svg>
+                        </div>
+                        <div class="orbit-node" data-speed="0.004" data-radius="150" data-phase="3.64" data-direction="-1">
+                            <svg viewBox="0 0 24 24"><path fill="#326CE5" d="M12 1.6l9.5 5.5v11L12 23.6l-9.5-5.5v-11L12 1.6zm0 2.3L4.8 8.1v7.8l7.2 4.2 7.2-4.2V8.1L12 3.9zm0 3.3l4.7 2.7v5.4L12 18l-4.7-2.7V9.9L12 7.2z"/></svg>
+                        </div>
+                    </div>
+
+                    <!-- Orbit Ring 3 (Terraform, Jenkins) -->
+                    <div class="orbit-ring ring-3">
+                        <div class="orbit-node" data-speed="0.003" data-radius="180" data-phase="1.2" data-direction="1">
+                            <svg viewBox="0 0 24 24"><path fill="#7B42BC" d="M12 1L5.5 4.75v7.5L12 16v-7.5L5.5 4.75z"/><path fill="#844FBA" d="M18.5 4.75L12 8.5V16l6.5-3.75v-7.5z"/><path fill="#623EA4" d="M12 16l-6.5 3.75v3.5L12 19.75v-3.5z"/></svg>
+                        </div>
+                        <div class="orbit-node" data-speed="0.003" data-radius="180" data-phase="4.34" data-direction="1">
+                            <svg viewBox="0 0 24 24"><path fill="#D24939" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-12S17.52 2 12 2zm1.09 13.82c-.17.38-.49.68-.9.84-.4.16-.84.16-1.24 0-.4-.16-.72-.46-.89-.84v-.02c-.11-.27-.14-.56-.08-.85.06-.29.21-.55.43-.73.22-.19.51-.28.8-.26.29.02.56.14.76.34l.02.02.4.4c.14.14.24.31.29.5.06.19.07.39.02.58z"/></svg>
+                        </div>
+                    </div>
+
+                    <!-- Orbit Ring 4 (GitHub, GitHub Actions) -->
+                    <div class="orbit-ring ring-4">
+                        <div class="orbit-node" data-speed="0.0025" data-radius="210" data-phase="1.8" data-direction="-1">
+                            <svg viewBox="0 0 24 24" fill="#f0f6fc"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                        </div>
+                        <div class="orbit-node" data-speed="0.0025" data-radius="210" data-phase="4.94" data-direction="-1">
+                            <svg viewBox="0 0 24 24"><path fill="#2088FF" d="M5.16 3A3.16 3.16 0 002 6.16v11.68A3.16 3.16 0 005.16 21h11.68A3.16 3.16 0 0020 17.84V6.16A3.16 3.16 0 0016.84 3H5.16zm5.12 4.42v3.08h3.08v2.01h-3.08v3.07H8.25v-3.07H5.17v-2.01h3.08V7.42h2.03zm5.41.9a1.69 1.69 0 110 3.38 1.69 1.69 0 010-3.38zm0 5.06a1.69 1.69 0 110 3.38 1.69 1.69 0 010-3.38z"/></svg>
+                        </div>
+                    </div>
+
+                    <!-- Orbit Ring 5 (Linux, Windows) -->
+                    <div class="orbit-ring ring-5">
+                        <div class="orbit-node" data-speed="0.002" data-radius="240" data-phase="0.2" data-direction="1">
+                            <svg viewBox="0 0 24 24"><path fill="#FCC624" d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm1 14.5a1.5 1.5 0 11-1.5-1.5 1.5 1.5 0 011.5 1.5z"/></svg>
+                        </div>
+                        <div class="orbit-node" data-speed="0.002" data-radius="240" data-phase="3.34" data-direction="1">
+                            <svg viewBox="0 0 24 24"><path fill="#00ADEF" d="M0 3.449L9.75 2.1v9.45H0V3.449zM0 12.45h9.75v9.45L0 20.551V12.45zm10.8-10.519L24 0v11.55H10.8V1.931zM10.8 12.45H24v11.55l-13.2-1.931V12.45z"/></svg>
+                        </div>
+                    </div>
+
+                    <!-- Orbit Ring 6 (Grafana) -->
+                    <div class="orbit-ring ring-6">
+                        <div class="orbit-node" data-speed="0.0015" data-radius="270" data-phase="2.5" data-direction="-1">
+                            <svg viewBox="0 0 24 24"><path fill="#F47A20" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-12S17.52 2 12 2zm1 14H11v-2h2v2zm0-4H11V7h2v5z"/></svg>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Right Side: Custom Loop Typing Automation Frame -->
+            <div class="hero-spec-column">
+                <div class="meta-pill-badge">✦ DevOps • Azure • Terraform ✦</div>
+                <h1>VISHAL YADAV</h1>
+                <div class="typing-wrapper">
+                    <span id="typing-engine-target"></span><span class="typing-cursor">|</span>
+                </div>
+                <p class="hero-desc">
+                    MCA Student at Galgotias University with a strong passion for Cloud Computing, DevOps and Infrastructure Automation. Currently building real-world cloud infrastructure projects using Microsoft Azure, Terraform and CI/CD pipelines while continuously expanding expertise into Docker, Kubernetes, Monitoring, Security and Cloud Native technologies.
+                </p>
+                <div class="action-button-deck">
+                    <!-- Web Tab Resume Launcher -->
+                    <a href="Vishal_Yadav_Resume.pdf" target="_blank" class="action-btn action-btn-primary">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4M7 10l5 5 5-5M12 15V3"/></svg>
+                        <span>Download Resume</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/vishal-yadav002" target="_blank" class="action-btn action-btn-secondary">LinkedIn</a>
+                    <a href="https://github.com/vishalnik002-git" target="_blank" class="action-btn action-btn-secondary">GitHub</a>
+                    <a href="#contact" class="action-btn action-btn-secondary">Contact Me</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 5 Horizontal Summary Metrics Panel -->
+        <div class="metrics-horizontal-row">
+            <div class="glass-card metric-mini-card">
+                <div class="metric-inner-content">
+                    <div class="metric-icon-box">
+                        <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5.18 13.04l-2.42-.44v2.79l2.42.44v-2.79zm13.64 0l2.42-.44v2.79l-2.42.44v-2.79z"/></svg>
+                    </div>
+                    <div>
+                        <div class="metric-data-label">Current MCA CGPA</div>
+                        <div class="metric-data-val">8.3</div>
+                    </div>
+                </div>
+                <div class="metric-progress-wrapper">
+                    <div class="metric-progress-line line-blue"></div>
+                </div>
+            </div>
+            <div class="glass-card metric-mini-card">
+                <div class="metric-inner-content">
+                    <div class="metric-icon-box">
+                        <svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+                    </div>
+                    <div>
+                        <div class="metric-data-label">IaC Driven Automation</div>
+                        <div class="metric-data-val">100%</div>
+                    </div>
+                </div>
+                <div class="metric-progress-wrapper">
+                    <div class="metric-progress-line line-green"></div>
+                </div>
+            </div>
+            <div class="glass-card metric-mini-card">
+                <div class="metric-inner-content">
+                    <div class="metric-icon-box">
+                        <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+                    </div>
+                    <div>
+                        <div class="metric-data-label">Cloud Projects</div>
+                        <div class="metric-data-val">6+</div>
+                    </div>
+                </div>
+                <div class="metric-progress-wrapper">
+                    <div class="metric-progress-line line-cyan"></div>
+                </div>
+            </div>
+            <div class="glass-card metric-mini-card">
+                <div class="metric-inner-content">
+                    <div class="metric-icon-box">
+                        <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zm1 14h-2v-2h2zm0-4h-2V7h2z"/></svg>
+                    </div>
+                    <div>
+                        <div class="metric-data-label">Learning Journey</div>
+                        <div class="metric-data-val">10+</div>
+                    </div>
+                </div>
+                <div class="metric-progress-wrapper">
+                    <div class="metric-progress-line line-purple"></div>
+                </div>
+            </div>
+            <div class="glass-card metric-mini-card">
+                <div class="metric-inner-content">
+                    <div class="metric-icon-box">
+                        <svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-8 0h-2V4h2v2z"/></svg>
+                    </div>
+                    <div>
+                        <div class="metric-data-label">Internship</div>
+                        <div class="metric-data-val">DevOps Intern</div>
+                    </div>
+                </div>
+                <div class="metric-progress-wrapper">
+                    <div class="metric-progress-line line-orange"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 01. Professional Story Block Layout -->
+    <section id="about" class="section-container">
+        <h2 class="section-headline"><span class="headline-index">01.</span> Professional Story</h2>
+        <div class="glass-card story-p-block">
+            <p>I am an ambitious MCA student focused on building and automating cloud infrastructures using Infrastructure as Code. My primary goal is to design, automate and manage modern cloud infrastructures that are secure, scalable and efficient.</p>
+            <p>I enjoy turning complex cloud concepts into reusable, reliable and scalable automation workflows. Through practical environments, I have developed solid expertise managing isolated storage, dynamic subnets, and restrictive perimeter definitions using Terraform modules.</p>
+        </div>
+    </section>
+
+    <!-- 02. Career Track & Frameworks Workspace -->
+    <section id="experience" class="section-container">
+        <h2 class="section-headline"><span class="headline-index">02.</span> Career Track & Frameworks</h2>
+        <div class="track-grid-layout">
+            
+            <!-- Experience Block Row -->
+            <div class="glass-card">
+                <div class="segment-title" style="margin-bottom: 25px; font-size: 1.3rem;">Experience</div>
+                <div class="timeline-container">
+                    <div class="timeline-segment">
+                        <div class="segment-header-line">
+                            <div>
+                                <div class="segment-title">DevOps Intern</div>
+                                <div class="segment-subtitle">DevOps Insider (Remote)</div>
+                            </div>
+                            <div class="segment-timestamp">2025 — Present</div>
+                        </div>
+                        <ul>
+                            <li>Learning and deploying infrastructure on Microsoft Azure using Terraform.</li>
+                            <li>Provisioning Resource Groups, Storage Accounts and other Azure resources.</li>
+                            <li>Implementing CI/CD pipelines using GitHub Actions.</li>
+                            <li>Working on networking: VNets, Subnets, CIDR, NSGs and secure access.</li>
+                            <li>Managing remote state backends for secure and reliable deployments.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education Block Row -->
+            <div class="glass-card">
+                <div class="segment-title" style="margin-bottom: 25px; font-size: 1.3rem;">Education</div>
+                <div class="timeline-container">
+                    <div class="timeline-segment">
+                        <div class="segment-header-line">
+                            <div>
+                                <div class="segment-title">Master of Computer Applications (MCA)</div>
+                                <div class="segment-subtitle">Galgotias University</div>
+                            </div>
+                            <div class="segment-timestamp">2025 — 2027</div>
+                        </div>
+                        <ul>
+                            <li>Current CGPA tracking dashboard metrics active.</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-segment">
+                        <div class="segment-header-line">
+                            <div>
+                                <div class="segment-title">Bachelor of Computer Applications (BCA)</div>
+                                <div class="segment-subtitle">MGKVP University</div>
+                            </div>
+                            <div class="segment-timestamp">2022 — 2025</div>
+                        </div>
+                        <ul>
+                            <li>Acquired strong conceptual fundamentals across core system architectures.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 03. Technical Core Capability Deck -->
+    <section id="skills" class="section-container">
+        <h2 class="section-headline"><span class="headline-index">03.</span> Technical Core Capability</h2>
+        <div class="capabilities-matrix-grid">
+            
+            <a href="https://azure.microsoft.com" target="_blank" class="glass-card capability-anchor-node">
+                <div class="tech-svg-shell"><svg viewBox="0 0 24 24"><path fill="#0078d4" d="M11.4 12L8.4 17.5H21L11.4 3v9z"/><path fill="#0089d6" d="M11.4 3L3 17.5h5.4L11.4 12v-9z"/></svg></div>
+                <div class="tech-lbl-title">Azure</div>
+            </a>
+
+            <a href="https://www.terraform.io" target="_blank" class="glass-card capability-anchor-node">
+                <div class="tech-svg-shell"><svg viewBox="0 0 24 24"><path fill="#7B42BC" d="M12 1L5.5 4.75v7.5L12 16v-7.5L5.5 4.75z"/><path fill="#844FBA" d="M18.5 4.75L12 8.5V16l6.5-3.75v-7.5z"/><path fill="#623EA4" d="M12 16l-6.5 3.75v3.5L12 19.75v-3.5z"/></svg></div>
+                <div class="tech-lbl-title">Terraform</div>
+            </a>
+
+            <a href="https://github.com/features/actions" target="_blank" class="glass-card capability-anchor-node">
+                <div class="tech-svg-shell"><svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+                <div class="tech-lbl-title">CI/CD</div>
+            </a>
+
+            <a href="https://github.com" target="_blank" class="glass-card capability-anchor-node">
+                <div class="tech-svg-shell"><svg viewBox="0 0 24 24" fill="#f8fafc"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div>
+                <div class="tech-lbl-title">GitHub</div>
+            </a>
+
+            <a href="https://www.linux.org" target="_blank" class="glass-card capability-anchor-node">
+                <div class="tech-svg-shell"><svg viewBox="0 0 24 24" fill="#FCC624"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm1 14.5a1.5 1.5 0 11-1.5-1.5 1.5 1.5 0 011.5 1.5z"/></svg></div>
+                <div class="tech-lbl-title">Linux</div>
+            </a>
+
+            <a href="https://www.microsoft.com/windows" target="_blank" class="glass-card capability-anchor-node">
+                <div class="tech-svg-shell"><svg viewBox="0 0 24 24" fill="#00ADEF"><path d="M0 3.449L9.75 2.1v9.45H0V3.449zM0 12.45h9.75v9.45L0 20.551V12.45zm10.8-10.519L24 0v11.55H10.8V1.931zM10.8 12.45H24v11.55l-13.2-1.931V12.45z"/></svg></div>
+                <div class="tech-lbl-title">Windows</div>
+            </a>
+
+            <a href="https://learn.microsoft.com/powershell" target="_blank" class="glass-card capability-anchor-node">
+                <div class="tech-svg-shell"><svg viewBox="0 0 24 24" fill="none" stroke="#0078d4" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+                <div class="tech-lbl-title">PowerShell</div>
+            </a>
+
+            <a href="https://www.json.org" target="_blank" class="glass-card capability-anchor-node">
+                <div class="tech-svg-shell"><svg viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><path d="M16 3h5v18h-5M8 21H3V3h5"/></svg></div>
+                <div class="tech-lbl-title">JSON</div>
+            </a>
+
+            <a href="https://learn.microsoft.com/azure/networking" target="_blank" class="glass-card capability-anchor-node">
+                <div class="tech-svg-shell"><svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+                <div class="tech-lbl-title">Networking</div>
+            </a>
+
+            <a href="https://learn.microsoft.com/azure/devops" target="_blank" class="glass-card capability-anchor-node">
+                <div class="tech-svg-shell"><svg viewBox="0 0 24 24" fill="none" stroke="#00d2ff" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+                <div class="tech-lbl-title">IaC</div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- 04. Technical Labs Showcase Display Frame -->
+    <section id="projects" class="section-container">
+        <h2 class="section-headline"><span class="headline-index">04.</span> Technical Labs Showcase</h2>
+        <div class="labs-showcase-grid">
+            
+            <div class="glass-card lab-show-card">
+                <div>
+                    <div class="lab-top-row">
+                        <svg class="lab-folder-svg" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    </div>
+                    <div class="lab-card-title">Azure IaC Provisioner Engine</div>
+                    <div class="lab-card-desc">Automated Azure resources lifecycle using Terraform and remote state management architectures.</div>
+                </div>
+                <div class="lab-badge-group">
+                    <span class="lab-pill-tag">Terraform</span><span class="lab-pill-tag">Azure</span><span class="lab-pill-tag">State</span>
+                </div>
+            </div>
+
+            <div class="glass-card lab-show-card">
+                <div>
+                    <div class="lab-top-row">
+                        <svg class="lab-folder-svg" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    </div>
+                    <div class="lab-card-title">Secure VNet Hosting Array</div>
+                    <div class="lab-card-desc">Multi-subnet VNet with strict NSG security rules and automated Nginx load out configurations.</div>
+                </div>
+                <div class="lab-badge-group">
+                    <span class="lab-pill-tag">Azure VNet</span><span class="lab-pill-tag">NSG</span><span class="lab-pill-tag">Nginx</span>
+                </div>
+            </div>
+
+            <div class="glass-card lab-show-card">
+                <div>
+                    <div class="lab-top-row">
+                        <svg class="lab-folder-svg" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    </div>
+                    <div class="lab-card-title">Hub-Spoke Network Model</div>
+                    <div class="lab-card-desc">Secure hub-spoke topology blueprint for structural enterprise workload isolation routing.</div>
+                </div>
+                <div class="lab-badge-group">
+                    <span class="lab-pill-tag">Peering</span><span class="lab-pill-tag">Firewall</span><span class="lab-pill-tag">Blueprints</span>
+                </div>
+            </div>
+
+            <div class="glass-card lab-show-card">
+                <div>
+                    <div class="lab-top-row">
+                        <svg class="lab-folder-svg" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    </div>
+                    <div class="lab-card-title">GitOps AKS Cluster</div>
+                    <div class="lab-card-desc">GitOps based managed Azure Kubernetes Service containerized lifecycle deployment pipeline model.</div>
+                </div>
+                <div class="lab-badge-group">
+                    <span class="lab-pill-tag">AKS</span><span class="lab-pill-tag">GitOps</span><span class="lab-pill-tag">Orchestration</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 05. Core Interface Connections System -->
+    <section id="contact" class="section-container">
+        <h2 class="section-headline"><span class="headline-index">05.</span> Core Interface Connection</h2>
+        <div class="interface-split-grid">
+            
+            <div class="channel-vertical-stack">
+                <div class="glass-card channel-flex-row">
+                    <div class="channel-vector-frame"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+                    <div>
+                        <div class="channel-meta-head">Secure Route Email</div>
+                        <div class="channel-meta-body-val">vishalnik002@gmail.com</div>
+                    </div>
+                </div>
+                <div class="glass-card channel-flex-row">
+                    <div class="channel-vector-frame"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+                    <div>
+                        <div class="channel-meta-head">VoIP Connection</div>
+                        <div class="channel-meta-body-val">+91 8840566031</div>
+                    </div>
+                </div>
+                <div class="glass-card channel-flex-row">
+                    <div class="channel-vector-frame"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                    <div>
+                        <div class="channel-meta-head">Base Coordinates</div>
+                        <div class="channel-meta-body-val">Varanasi, UP, India</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Functional Map Frame Block -->
+            <div class="map-outer-shell">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14410.985651717325!2d82.98572455!3d25.3176452!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x398e2b4d07b46d79%3A0xcd199b0c74b88ebc!2sVaranasi%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1656150000000!5m2!1sen!2sin" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0; filter: invert(90%) hue-rotate(180deg) brightness(95%) contrast(90%);"
+                    allowfullscreen=""
+                    loading="lazy">
+                </iframe>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Minimal Production Footer -->
+    <footer>
+        <div class="footer-flex-container">
+            <span>© 2026 Vishal Yadav. All operational node pipelines are live and secured.</span>
+            <a href="#" class="top-scroller-btn">Back to Top ↑</a>
+        </div>
+    </footer>
+
+    <!-- Complete Integrated Vanilla JS Automation Core -->
+    <script>
+        // 1. CHRONO TYPING LOOPS SYSTEM
+        const roles = [
+            "Cloud Automation Engineer",
+            "Cloud Infrastructure Engineer",
+            "Azure Cloud Engineer",
+            "Infrastructure as Code Specialist",
+            "DevOps Intern"
+        ];
+        let currentRoleIdx = 0, charIdx = 0, deletingActive = false;
+        const speedWrite = 80, speedErase = 45, holdInterval = 2000;
+        const targetOutput = document.getElementById("typing-engine-target");
+
+        function engineTypingPulse() {
+            const fullText = roles[currentRoleIdx];
+            if (deletingActive) {
+                targetOutput.textContent = fullText.substring(0, charIdx - 1);
+                charIdx--;
+            } else {
+                targetOutput.textContent = fullText.substring(0, charIdx + 1);
+                charIdx++;
+            }
+
+            if (!deletingActive && charIdx === fullText.length) {
+                deletingActive = true;
+                setTimeout(engineTypingPulse, holdInterval);
+            } else if (deletingActive && charIdx === 0) {
+                deletingActive = false;
+                currentRoleIdx = (currentRoleIdx + 1) % roles.length;
+                setTimeout(engineTypingPulse, 400);
+            } else {
+                setTimeout(engineTypingPulse, deletingActive ? speedErase : speedWrite);
+            }
+        }
+        document.addEventListener("DOMContentLoaded", () => setTimeout(engineTypingPulse, 500));
+
+        // 2. CONCENTRIC ORBIT ENGINE (NORMAL LOW CINEMATIC VELOCITY ROTATION)
+        const orbitNodes = document.querySelectorAll(".orbit-node");
+        let trackAngles = Array.from(orbitNodes).map(node => parseFloat(node.getAttribute("data-phase")) || 0);
+
+        function updateSpatialOrbits() {
+            orbitNodes.forEach((node, i) => {
+                const velocity = parseFloat(node.getAttribute("data-speed"));
+                const radiusDist = parseFloat(node.getAttribute("data-radius"));
+                const signDirection = parseInt(node.getAttribute("data-direction"));
+                
+                trackAngles[i] += velocity * signDirection;
+                
+                const coordinateX = Math.cos(trackAngles[i]) * radiusDist;
+                const coordinateY = Math.sin(trackAngles[i]) * radiusDist;
+                
+                node.style.transform = `translate(${coordinateX}px, ${coordinateY}px)`;
+            });
+            requestAnimationFrame(updateSpatialOrbits);
+        }
+        requestAnimationFrame(updateSpatialOrbits);
+
+        // 3. FLUID INTERPOLATED MOUSE CANVAS NEON ENGINE TRAILS
+        const cursorDot = document.getElementById("custom-cursor");
+        const cursorRing = document.getElementById("custom-cursor-ring");
+        const canvas = document.getElementById("cursor-particle-canvas");
+        const ctx = canvas.getContext("2d");
+
+        let posMouseX = -100, posMouseY = -100;
+        let lagRingX = -100, lagRingY = -100;
+        let particlePool = [];
+
+        function setCanvasBounds() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", setCanvasBounds);
+        setCanvasBounds();
+
+        window.addEventListener("mousemove", (e) => {
+            posMouseX = e.clientX;
+            posMouseY = e.clientY;
+            cursorDot.style.left = posMouseX + "px";
+            cursorDot.style.top = posMouseY + "px";
+            
+            if (Math.random() < 0.35) {
+                particlePool.push({
+                    x: posMouseX,
+                    y: posMouseY,
+                    mx: (Math.random() - 0.5) * 1.6,
+                    my: (Math.random() - 0.5) * 1.6,
+                    fade: 1,
+                    size: Math.random() * 2.2 + 0.8
+                });
+            }
+        });
+
+        function systemRenderLoop() {
+            lagRingX += (posMouseX - lagRingX) * 0.15;
+            lagRingY += (posMouseY - lagRingY) * 0.15;
+            cursorRing.style.left = lagRingX + "px";
+            cursorRing.style.top = lagRingY + "px";
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let k = particlePool.length - 1; k >= 0; k--) {
+                let atom = particlePool[k];
+                atom.x += atom.mx;
+                atom.y += atom.my;
+                atom.fade -= 0.025;
+                
+                if (atom.fade <= 0) {
+                    particlePool.splice(k, 1);
+                    continue;
+                }
+                
+                ctx.save();
+                ctx.globalAlpha = atom.fade;
+                ctx.beginPath();
+                ctx.arc(atom.x, atom.y, atom.size, 0, Math.PI * 2);
+                ctx.fillStyle = "#00d2ff";
+                ctx.shadowBlur = 5;
+                ctx.shadowColor = "#00d2ff";
+                ctx.fill();
+                ctx.restore();
+            }
+            requestAnimationFrame(systemRenderLoop);
+        }
+        requestAnimationFrame(systemRenderLoop);
+
+        // 4. THEME TOGGLE SWITCH
+        const themeBtnNode = document.getElementById("theme-toggle-node");
+        themeBtnNode.addEventListener("click", () => {
+            const dynamicState = document.documentElement.getAttribute("data-theme");
+            if (dynamicState === "light") {
+                document.documentElement.removeAttribute("data-theme");
+                themeBtnNode.innerHTML = `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-11.314l.707.707m11.314 11.314l.707-.707M12 7a5 5 0 100 10 5 5 0 000-10z"/></svg>`;
+            } else {
+                document.documentElement.setAttribute("data-theme", "light");
+                themeBtnNode.innerHTML = `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>`;
+            }
+        });
+    </script>
+</body>
+</html>
