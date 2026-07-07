@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vishal Yadav | DevOps & Cloud Automation Engineer Portfolio</title>
-    <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -583,10 +582,10 @@
             border-radius: 4px;
         }
 
-        /* MAPS & CONTACT BLOCK SETUP */
+        /* CONTACT BLOCK SETUP */
         .interface-split-grid {
             display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
+            grid-template-columns: 1fr;
             gap: 40px;
         }
         .channel-vertical-stack { display: flex; flex-direction: column; gap: 15px; }
@@ -606,13 +605,6 @@
         .channel-vector-frame svg { width: 100%; height: 100%; fill: currentColor; stroke: currentColor; }
         .channel-meta-head { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; }
         .channel-meta-body-val { font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-top: 2px; }
-        .map-outer-shell {
-            width: 100%;
-            height: 300px;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--glass-border);
-        }
 
         /* FOOTER MODULE */
         footer {
@@ -656,18 +648,14 @@
 </head>
 <body>
 
-    <!-- Ambient Glow Element Layer -->
     <div class="ambient-glow"></div>
 
-    <!-- Interactive Neon Trail Particles Layer -->
     <div id="custom-cursor"></div>
     <div id="custom-cursor-ring"></div>
     <canvas id="cursor-particle-canvas"></canvas>
 
-    <!-- Header Panel Navigation Matrix -->
     <header>
         <div class="nav-wrapper">
-            <!-- Corrected Circular VY Logo Icon and Left Alignment -->
             <a href="#" class="nav-logo"><div class="logo-badge">VY</div> Vishal Yadav</a>
             <div class="nav-right">
                 <ul class="nav-menu">
@@ -680,26 +668,21 @@
                 <button class="theme-switch-btn" id="theme-toggle-node" aria-label="Toggle Theme Ecosystem">
                     <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-11.314l.707.707m11.314 11.314l.707-.707M12 7a5 5 0 100 10 5 5 0 000-10z"/></svg>
                 </button>
-                <!-- Right Shifted Active Web Tab Link View Setup -->
                 <a href="Vishal_Yadav_Resume.pdf" target="_blank" class="action-btn action-btn-primary">Download Resume</a>
             </div>
         </div>
     </header>
 
-    <!-- Main Hero Matrix & Star Track Workspace -->
     <section class="hero-section section-container">
         <div class="hero-grid">
             
-            <!-- Left Side: Balanced Slow Velocity Orbit Rings System -->
             <div class="hero-orbit-column">
                 <div class="orbit-stage-wrapper">
                     
-                    <!-- Center Core Headshot Image Frame (100% Filled Circle via Dynamic Zooming) -->
                     <div class="profile-halo-core">
                         <img src="profile.jpg" alt="Vishal Yadav Profile Cloud Automation Engineer">
                     </div>
 
-                    <!-- Orbit Ring 1 (Azure, AWS) -->
                     <div class="orbit-ring ring-1">
                         <div class="orbit-node" data-speed="0.005" data-radius="120" data-phase="0" data-direction="1">
                             <svg viewBox="0 0 24 24"><path fill="#0078d4" d="M11.4 12L8.4 17.5H21L11.4 3v9z"/><path fill="#0089d6" d="M11.4 3L3 17.5h5.4L11.4 12v-9z"/></svg>
@@ -709,7 +692,6 @@
                         </div>
                     </div>
 
-                    <!-- Orbit Ring 2 (Docker, Kubernetes) -->
                     <div class="orbit-ring ring-2">
                         <div class="orbit-node" data-speed="0.004" data-radius="150" data-phase="0.5" data-direction="-1">
                             <svg viewBox="0 0 24 24"><path fill="#2496ED" d="M13.983 8.871h-2.111v2.012h2.111V8.871zm-2.613 0H9.26v2.012h2.111V8.871zm-2.612 0H6.646v2.012h2.112V8.871zm-2.613 0H4.032v2.012h2.112V8.871zm5.225-2.513h-2.111v2.013h2.111V6.358zm-2.612 0H9.26v2.013h2.111V6.358zm0-2.513H9.26v2.013h2.111V3.845zm5.225 5.026h-2.111v2.012h2.111V8.871zm6.91 1.796c-.34-.735-1.086-1.181-1.905-1.181H18.25v2.012h1.498c.312 0 .531.11.666.331.137.221.137.551 0 .771-.135.222-.354.332-.666.332H3.639c-.198 0-.374-.101-.469-.26-.096-.162-.096-.364 0-.525.095-.16.271-.261.469-.261h1.428V8.125c0-.604.493-1.096 1.098-1.096h1.011V5.016c0-.604.492-1.097 1.097-1.097h1.011V1.906c0-.604.492-1.096 1.097-1.096h2.111c.604 0 1.097.492 1.097 1.096v2.013h1.011c.605 0 1.097.493 1.097 1.097v2.013h1.012c.604 0 1.097.492 1.097 1.096h2.898c1.371 0 2.618.775 3.197 2.023l.115.247v.245z"/></svg>
@@ -719,7 +701,6 @@
                         </div>
                     </div>
 
-                    <!-- Orbit Ring 3 (Terraform, Jenkins) -->
                     <div class="orbit-ring ring-3">
                         <div class="orbit-node" data-speed="0.003" data-radius="180" data-phase="1.2" data-direction="1">
                             <svg viewBox="0 0 24 24"><path fill="#7B42BC" d="M12 1L5.5 4.75v7.5L12 16v-7.5L5.5 4.75z"/><path fill="#844FBA" d="M18.5 4.75L12 8.5V16l6.5-3.75v-7.5z"/><path fill="#623EA4" d="M12 16l-6.5 3.75v3.5L12 19.75v-3.5z"/></svg>
@@ -729,7 +710,6 @@
                         </div>
                     </div>
 
-                    <!-- Orbit Ring 4 (GitHub, GitHub Actions) -->
                     <div class="orbit-ring ring-4">
                         <div class="orbit-node" data-speed="0.0025" data-radius="210" data-phase="1.8" data-direction="-1">
                             <svg viewBox="0 0 24 24" fill="#f0f6fc"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -739,7 +719,6 @@
                         </div>
                     </div>
 
-                    <!-- Orbit Ring 5 (Linux, Windows) -->
                     <div class="orbit-ring ring-5">
                         <div class="orbit-node" data-speed="0.002" data-radius="240" data-phase="0.2" data-direction="1">
                             <svg viewBox="0 0 24 24"><path fill="#FCC624" d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm1 14.5a1.5 1.5 0 11-1.5-1.5 1.5 1.5 0 011.5 1.5z"/></svg>
@@ -749,7 +728,6 @@
                         </div>
                     </div>
 
-                    <!-- Orbit Ring 6 (Grafana) -->
                     <div class="orbit-ring ring-6">
                         <div class="orbit-node" data-speed="0.0015" data-radius="270" data-phase="2.5" data-direction="-1">
                             <svg viewBox="0 0 24 24"><path fill="#F47A20" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-12S17.52 2 12 2zm1 14H11v-2h2v2zm0-4H11V7h2v5z"/></svg>
@@ -759,7 +737,6 @@
                 </div>
             </div>
 
-            <!-- Right Side: Custom Loop Typing Automation Frame -->
             <div class="hero-spec-column">
                 <div class="meta-pill-badge">✦ DevOps • Azure • Terraform ✦</div>
                 <h1>VISHAL YADAV</h1>
@@ -770,7 +747,6 @@
                     MCA Student at Galgotias University with a strong passion for Cloud Computing, DevOps and Infrastructure Automation. Currently building real-world cloud infrastructure projects using Microsoft Azure, Terraform and CI/CD pipelines while continuously expanding expertise into Docker, Kubernetes, Monitoring, Security and Cloud Native technologies.
                 </p>
                 <div class="action-button-deck">
-                    <!-- Web Tab Resume Launcher -->
                     <a href="Vishal_Yadav_Resume.pdf" target="_blank" class="action-btn action-btn-primary">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4M7 10l5 5 5-5M12 15V3"/></svg>
                         <span>Download Resume</span>
@@ -783,7 +759,6 @@
 
         </div>
 
-        <!-- 5 Horizontal Summary Metrics Panel -->
         <div class="metrics-horizontal-row">
             <div class="glass-card metric-mini-card">
                 <div class="metric-inner-content">
@@ -858,7 +833,6 @@
         </div>
     </section>
 
-    <!-- 01. Professional Story Block Layout -->
     <section id="about" class="section-container">
         <h2 class="section-headline"><span class="headline-index">01.</span> Professional Story</h2>
         <div class="glass-card story-p-block">
@@ -867,12 +841,10 @@
         </div>
     </section>
 
-    <!-- 02. Career Track & Frameworks Workspace -->
     <section id="experience" class="section-container">
         <h2 class="section-headline"><span class="headline-index">02.</span> Career Track & Frameworks</h2>
         <div class="track-grid-layout">
             
-            <!-- Experience Block Row -->
             <div class="glass-card">
                 <div class="segment-title" style="margin-bottom: 25px; font-size: 1.3rem;">Experience</div>
                 <div class="timeline-container">
@@ -895,7 +867,6 @@
                 </div>
             </div>
 
-            <!-- Education Block Row -->
             <div class="glass-card">
                 <div class="segment-title" style="margin-bottom: 25px; font-size: 1.3rem;">Education</div>
                 <div class="timeline-container">
@@ -929,7 +900,6 @@
         </div>
     </section>
 
-    <!-- 03. Technical Core Capability Deck -->
     <section id="skills" class="section-container">
         <h2 class="section-headline"><span class="headline-index">03.</span> Technical Core Capability</h2>
         <div class="capabilities-matrix-grid">
@@ -987,7 +957,6 @@
         </div>
     </section>
 
-    <!-- 04. Technical Labs Showcase Display Frame -->
     <section id="projects" class="section-container">
         <h2 class="section-headline"><span class="headline-index">04.</span> Technical Labs Showcase</h2>
         <div class="labs-showcase-grid">
@@ -1047,7 +1016,6 @@
         </div>
     </section>
 
-    <!-- 05. Core Interface Connections System -->
     <section id="contact" class="section-container">
         <h2 class="section-headline"><span class="headline-index">05.</span> Core Interface Connection</h2>
         <div class="interface-split-grid">
@@ -1076,22 +1044,9 @@
                 </div>
             </div>
 
-            <!-- Functional Map Frame Block -->
-            <div class="map-outer-shell">
-                <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14410.985651717325!2d82.98572455!3d25.3176452!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x398e2b4d07b46d79%3A0xcd199b0c74b88ebc!2sVaranasi%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1656150000000!5m2!1sen!2sin" 
-                    width="100%" 
-                    height="100%" 
-                    style="border:0; filter: invert(90%) hue-rotate(180deg) brightness(95%) contrast(90%);"
-                    allowfullscreen=""
-                    loading="lazy">
-                </iframe>
-            </div>
-
         </div>
     </section>
 
-    <!-- Minimal Production Footer -->
     <footer>
         <div class="footer-flex-container">
             <span>© 2026 Vishal Yadav. All operational node pipelines are live and secured.</span>
@@ -1099,7 +1054,6 @@
         </div>
     </footer>
 
-    <!-- Complete Integrated Vanilla JS Automation Core -->
     <script>
         // 1. CHRONO TYPING LOOPS SYSTEM
         const roles = [
